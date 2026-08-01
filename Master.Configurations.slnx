@@ -2,6 +2,9 @@
   <Configurations>
     <Platform Name="x64" />
   </Configurations>
+  <Folder Name="/doc/">
+    <File Path="doc/README.md" />
+  </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/Master.Configurations.Test/Master.Configurations.Test.csproj">
       <Platform Project="x64" />
