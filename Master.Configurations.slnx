@@ -1,0 +1,22 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/samples/">
+    <Project Path="../Master.Configurations.Test/Master.Configurations.Test.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/src/">
+    <File Path="src/Directory.Packages.props" />
+    <Project Path="src/Master.Configuration.Abstractions/Master.Configuration.Abstractions.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/Master.Configuration.Core/Master.Configuration.Core.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/Master.Configuration.Json/Master.Configuration.Json.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+</Solution>
