@@ -3,7 +3,7 @@
     <Platform Name="x64" />
   </Configurations>
   <Folder Name="/samples/">
-    <Project Path="../Master.Configurations.Test/Master.Configurations.Test.csproj">
+    <Project Path="samples/Master.Configurations.Test/Master.Configurations.Test.csproj">
       <Platform Project="x64" />
     </Project>
   </Folder>
