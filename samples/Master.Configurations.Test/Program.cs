@@ -12,7 +12,7 @@ JsonConfigurationStoreOption options = new JsonConfigurationStoreOption()
 { 
     BaseDirectory=AppDomain.CurrentDomain.BaseDirectory
 };
-services.AddMasterJsonConfigurationServices(options,"json");
+services.AddMasterJsonConfigurationServices("json", options);
 var serviceProvider = services.BuildServiceProvider();
 
 var configurationService=serviceProvider.GetRequiredKeyedService<IConfigurationService>("json");
