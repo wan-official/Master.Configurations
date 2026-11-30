@@ -11,7 +11,7 @@ public static class ServiceCollectionExtensions
     /// <summary>
     /// 注册基于 JSON 的配置服务（Keyed 单例）
     /// </summary>
-    public static IServiceCollection AddMasterJsonConfigurationServices(this IServiceCollection services, string key = "json", JsonConfigurationStoreOption? options=default)
+    public static IServiceCollection AddMasterJsonConfigurationServices(this IServiceCollection services, string key = "json", JsonConfigurationStoreOption? options = default)
     {
         //读取配置文件
         services.AddKeyedSingleton<IConfigurationStore, JsonConfigurationStore>(key, (key, sp) => new JsonConfigurationStore(options));

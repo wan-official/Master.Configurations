@@ -1,14 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Master.Configuration.Abstractions;
 
-namespace Master.Configurations.Test.Models
+namespace Master.Configurations.Test.Models;
+
+[MasterConfigurationDescription("示例应用配置")]
+public sealed class TestOption
 {
-    public class TestOption
-    {
-        public string Name { get; set; }
-        public string Value { get; set; }
-    }
+    [MasterConfigurationDescription("配置名称")]
+    public string Name { get; set; } = string.Empty;
+
+    [MasterConfigurationDescription("配置值")]
+    public string Value { get; set; } = string.Empty;
 }
