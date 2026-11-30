@@ -1,4 +1,5 @@
 using Master.Configuration.Abstractions;
+using System.Xml.Serialization;
 using YamlDotNet.Serialization;
 
 namespace Master.Configuration.Tests;
@@ -34,6 +35,62 @@ public sealed class YamlDescriptionOverrideConfiguration
     [MasterConfigurationDescription("保留的格式无关说明")]
     [YamlMember(Alias = "aliased-value")]
     public string AliasOnly { get; set; } = string.Empty;
+}
+
+[MasterConfiguration("named/xml-settings.xml")]
+[MasterConfigurationDescription("XML 特性配置")]
+[XmlRoot("application-settings", Namespace = "urn:master:configuration:test")]
+public sealed class XmlMappedConfiguration
+{
+    [MasterConfigurationDescription("配置名称")]
+    [XmlElement("display-name", Namespace = "")]
+    public string Name { get; set; } = string.Empty;
+
+    [System.ComponentModel.Description("是否启用")]
+    [XmlAttribute("enabled")]
+    public bool Enabled { get; set; }
+
+    [MasterConfigurationDescription("服务端点列表")]
+    [XmlArray("endpoints", Namespace = "")]
+    [XmlArrayItem("endpoint", typeof(XmlEndpointConfiguration), Namespace = "")]
+    public List<XmlEndpointConfiguration> Endpoints { get; set; } = [];
+
+    [XmlIgnore]
+    public string Ignored { get; set; } = string.Empty;
+}
+
+[MasterConfigurationDescription("XML 服务端点")]
+public sealed class XmlEndpointConfiguration
+{
+    [MasterConfigurationDescription("端点地址")]
+    [XmlAttribute("address")]
+    public string Address { get; set; } = string.Empty;
+
+    [MasterConfigurationDescription("超时秒数")]
+    [XmlElement("timeout-seconds")]
+    public int TimeoutSeconds { get; set; }
+}
+
+public sealed class ThrowingXmlConfiguration
+{
+    private string _value = string.Empty;
+
+    [XmlIgnore]
+    public bool ThrowOnRead { get; set; }
+
+    public string Value
+    {
+        get
+        {
+            if (ThrowOnRead)
+            {
+                throw new InvalidOperationException("XML 序列化测试异常。");
+            }
+
+            return _value;
+        }
+        set => _value = value;
+    }
 }
 
 public sealed class TestEndpoint
