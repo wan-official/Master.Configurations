@@ -18,6 +18,14 @@
     <Project Path="src/Master.Configuration.Json/Master.Configuration.Json.csproj">
       <Platform Project="x64" />
     </Project>
+    <Project Path="src/Master.Configuration.Yaml/Master.Configuration.Yaml.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Master.Configuration.Tests/Master.Configuration.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
   </Folder>
   <Folder Name="/解决方案项/">
     <File Path="README.md" />

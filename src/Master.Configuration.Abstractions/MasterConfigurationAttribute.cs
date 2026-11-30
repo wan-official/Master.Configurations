@@ -32,8 +32,8 @@ public class MasterConfigurationAttribute : Attribute
     /// </param>
     public MasterConfigurationAttribute(string name)
     {
-       this.Name = name;
+        this.Name = name;
     }
 
-  
+
 }
