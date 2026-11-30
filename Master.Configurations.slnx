@@ -18,6 +18,9 @@
     <Project Path="src/Master.Configuration.Json/Master.Configuration.Json.csproj">
       <Platform Project="x64" />
     </Project>
+    <Project Path="src/Master.Configuration.Xml/Master.Configuration.Xml.csproj">
+      <Platform Project="x64" />
+    </Project>
     <Project Path="src/Master.Configuration.Yaml/Master.Configuration.Yaml.csproj">
       <Platform Project="x64" />
     </Project>
