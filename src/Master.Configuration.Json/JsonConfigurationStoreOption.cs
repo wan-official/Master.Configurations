@@ -28,6 +28,8 @@ namespace Master.Configuration.Json
             Encoder = JavaScriptEncoder.Create(new TextEncoderSettings(UnicodeRanges.All)),
             // 以允许命名的浮点文字
             NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals,
+            //跳过 JSON 中的注释
+            ReadCommentHandling = JsonCommentHandling.Skip,
         };
 
         public string BaseDirectory { get; init; } = "configs";
